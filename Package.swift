@@ -1,7 +1,7 @@
 // swift-tools-version: 5.9
 import PackageDescription
 
-let package = Package{
+let package = Package(
     name: "PassCrack",
     platforms: [
         .iOS(.v15),
@@ -16,7 +16,7 @@ let package = Package{
     targets: [
         .binaryTarget(
             name: "PassCrackFFI",
-            url: "https://github.com/VES1963/PassCrack/releases/download/1.0.1/PassCrackFFI.xcframework.zip"
+            url: "https://github.com/VES1963/PassCrack/releases/download/1.0.2/PassCrackFFI.xcframework.zip"
             checksum: "daa77c49dfc348752a98d32a63d0a9ad1f89040a193b01699bbefe1e4d1ae6d9"
         ),
         .target(
@@ -24,4 +24,4 @@ let package = Package{
             dependencies: ["PassCrackFFI"]
         )
     ]
-}
+)
