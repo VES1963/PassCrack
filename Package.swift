@@ -17,7 +17,7 @@ let package = Package{
         .binaryTarget(
             name: "PassCrackFFI",
             url: "https://github.com/VES1963/PassCrack"
-            checksum: "PASTE_THE_64_CHAR_HASH_HERE"
+            checksum: "daa77c49dfc348752a98d32a63d0a9ad1f89040a193b01699bbefe1e4d1ae6d9"
         ),
         .target(
             name: "PassCrack",
