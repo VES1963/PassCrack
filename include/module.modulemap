@@ -1,0 +1,5 @@
+// include/module.modulemap
+module PassCrackFFI {
+    header "rust_core.h"
+    export *
+}
