@@ -17,7 +17,7 @@ let package = Package(
         .binaryTarget(
             name: "PassCrackFFI",
             url: "https://github.com/VES1963/PassCrack/releases/download/1.0.5/PassCrackFFI.xcframework.zip",
-            checksum: "b772e7c173bf96e4641305e86f1a9e58d81f86da3d94e07fd2624f90956a56cd",
+            checksum: "63303c2eec7892949162f76e87d78de6826603ae746a6de071455d9338a8f4a8",
         ),
         .target(
             name: "PassCrack",

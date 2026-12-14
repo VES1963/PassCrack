@@ -35,6 +35,6 @@ pub unsafe extern "C" fn ext_test_passwords(s: *const std::ffi::c_char) -> *cons
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn free_strings(s: *const std::ffi::c_char) {
     if !s.is_null() {
-        let _ = std::ffi::CString::from_raw(s.cast_mut());
+        let _ = unsafe { std::ffi::CString::from_raw(s.cast_mut()) };
     }
 }

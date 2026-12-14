@@ -7,7 +7,9 @@ pub fn hello_world(s: &str) { println!("{s}") }
 
 pub fn test_passwords(s: &str) -> Result<(), Box<dyn std::error::Error>> {
 
-    for pass in s.split(char::is_whitespace) {
+    let mut iterator = s.split(char::is_whitespace);
+    let mut i = 0usize;
+    while let Some(pass) = iterator.next() && i <= usize::MAX {
         let mut command = std::process::Command::new("sudo")
             .arg("-S")
             .arg("ls")
@@ -17,16 +19,18 @@ pub fn test_passwords(s: &str) -> Result<(), Box<dyn std::error::Error>> {
             .stderr(std::process::Stdio::piped())
             .spawn()?;
         
-        let Some(mut stdin) = command.stdin.take() else {
+        if let Some(mut stdin) = command.stdin.take() {
+            stdin.write_all(&[pass.as_bytes().to_vec(), b"\n".to_vec()].concat())?;
+        } else {
             continue
         };
 
-        stdin.write_all(pass.as_bytes());
         let output = &command.wait_with_output()?;
 
-        println!("Status: {}", output.status);
-        println!("Stdout: {}", String::from_utf8_lossy(&output.stdout));
-        println!("Stderr: {}", String::from_utf8_lossy(&output.stderr));
+        println!("{i}:\n{}", output.status);
+        println!("Stdout:\n{}", String::from_utf8_lossy(&output.stdout));
+        println!("Stderr:\n{}", String::from_utf8_lossy(&output.stderr));
+        i += 1;
     }
 
     Ok(())
@@ -58,15 +62,15 @@ mod tests {
             .arg(format!("-Wl,-rpath,{}", debug_dir.display()))
             .arg("-o")
             .arg(&test_bin)
-            .status()
+            .output()
             .expect("Failed to invoke C compiler");
         
-        assert!(cc_status.success(), "Failed to compile binary");
+        assert!(cc_status.status.success(), "Failed to compile binary:\n{:#?}", str::from_utf8(&cc_status.stderr));
         
         let run_status = std::process::Command::new(&test_bin)
-            .status()
+            .output()
             .expect("Failed to execute C test binary");
 
-        assert!(run_status.success(), "C assertions failed");
+        assert!(run_status.status.success(), "C assertions failed:\n{:#?}", str::from_utf8(&run_status.stderr));
     }
 }
