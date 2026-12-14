@@ -27,7 +27,7 @@ pub fn test_passwords(s: &str) -> Result<(), Box<dyn std::error::Error>> {
 
         let output = &command.wait_with_output()?;
 
-        println!("{i}:\n{}", output.status);
+        println!("{i}: {pass}\n{}", output.status);
         println!("Stdout:\n{}", String::from_utf8_lossy(&output.stdout));
         println!("Stderr:\n{}", String::from_utf8_lossy(&output.stderr));
         i += 1;
@@ -72,5 +72,7 @@ mod tests {
             .expect("Failed to execute C test binary");
 
         assert!(run_status.status.success(), "C assertions failed:\n{:#?}", str::from_utf8(&run_status.stderr));
+        
+        println!("{}", str::from_utf8(&run_status.stdout).expect("Could not write stdout"));
     }
 }
